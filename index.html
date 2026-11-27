@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#0D2641" />
 
   <link rel="canonical" href="https://piconewton.bio/" />
-  <link rel="icon" type="image/svg+xml" href="./assets/brand/piconewton_icon_dark.svg" />
+  <link id="site-favicon" rel="icon" type="image/svg+xml" href="./assets/brand/piconewton_icon_dark.svg" />
   <link rel="apple-touch-icon" href="./assets/brand/piconewton_avatar_navy.png" />
 
   <meta property="og:type" content="website" />
@@ -27,6 +27,19 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
+  <script>
+    (function () {
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var q = params.get('theme');
+        var saved = window.localStorage.getItem('piconewton_theme');
+        var sys = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        var theme = q === 'light' || q === 'dark' ? q : saved === 'light' || saved === 'dark' ? saved : sys;
+        document.documentElement.setAttribute('data-theme', theme);
+        document.documentElement.style.colorScheme = theme;
+      } catch (e) {}
+    })();
+  </script>
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
@@ -35,7 +48,7 @@
   <header class="site-header" id="site-header">
     <div class="container header-inner">
       <a class="brand-link" href="#top" aria-label="Piconewton home">
-        <img class="brand-wordmark" src="./assets/brand/piconewton_wordmark_dark.svg" alt="Piconewton" width="164" height="49" />
+        <img class="brand-wordmark" data-brand-wordmark src="./assets/brand/piconewton_wordmark_dark.svg" alt="Piconewton" width="164" height="49" />
       </a>
 
       <nav class="nav-links" aria-label="Primary navigation">
@@ -48,8 +61,20 @@
       <div class="header-actions">
         <div class="lang-toggle" role="group" data-i18n-aria="lang_label" aria-label="Language">
           <button type="button" class="lang-btn is-active" data-lang-btn="en" aria-pressed="true">EN</button>
+          <span class="lang-sep" aria-hidden="true">|</span>
           <button type="button" class="lang-btn" data-lang-btn="fr" aria-pressed="false">FR</button>
+          <span class="lang-sep" aria-hidden="true">|</span>
+          <button type="button" class="lang-btn" data-lang-btn="ch" aria-pressed="false">CH</button>
         </div>
+        <button type="button" class="theme-btn" id="theme-toggle-btn" aria-label="Switch to light mode" title="Switch to light mode">
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
         <a href="#contact" class="btn btn-primary btn-sm header-cta-desktop" data-i18n="nav_contact">Contact</a>
         <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-drawer" data-i18n-aria="nav_menu_open" aria-label="Open menu">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
@@ -352,7 +377,7 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <a class="brand-link" href="#top" aria-label="Piconewton home">
-        <img class="brand-wordmark" src="./assets/brand/piconewton_wordmark_dark.svg" alt="Piconewton" width="142" height="43" />
+        <img class="brand-wordmark" data-brand-wordmark src="./assets/brand/piconewton_wordmark_dark.svg" alt="Piconewton" width="142" height="43" />
       </a>
       <div class="footer-meta">
         <span class="mono" data-i18n="footer_domain">piconewton.bio</span>

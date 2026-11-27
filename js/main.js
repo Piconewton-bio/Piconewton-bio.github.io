@@ -3,6 +3,7 @@
  */
 
 import { CONTACT_EMAIL, getLang, initI18n, t } from './i18n.js';
+import { initTheme } from './theme.js';
 import { initHeroCinema } from './hero-cinema.js';
 import { initGenomeGrn } from './genome-grn.js';
 import { initCurtain } from './curtain.js';
@@ -138,6 +139,7 @@ function initCopyEmail() {
 
 document.addEventListener('DOMContentLoaded', () => {
   initI18n();
+  initTheme();
   initHeaderAndDrawer();
   initHeroCinema();
   initGenomeGrn();

@@ -4,6 +4,7 @@
  */
 
 import { getLang, t } from './i18n.js';
+import { getTheme } from './theme.js';
 
 export function initPlayground() {
   const slider = document.getElementById('play-slider');
@@ -43,7 +44,8 @@ export function initPlayground() {
   function updateControls() {
     const lang = getLang();
     const pct = state.stiffnessFrac * 100;
-    slider.style.background = `linear-gradient(90deg, #2AB2C6 0%, #FF6C59 ${pct.toFixed(0)}%, rgba(127,224,238,0.16) ${pct.toFixed(0)}%)`;
+    const unfilled = getTheme() === 'light' ? 'rgba(13,38,65,0.14)' : 'rgba(127,224,238,0.16)';
+    slider.style.background = `linear-gradient(90deg, #2AB2C6 0%, #FF6C59 ${pct.toFixed(0)}%, ${unfilled} ${pct.toFixed(0)}%)`;
 
     modeBtns.forEach((btn) => {
       const isRev = btn.getAttribute('data-play-mode') === 'reverse';
@@ -291,6 +293,7 @@ export function initPlayground() {
   });
 
   window.addEventListener('piconewton:langchange', updateControls);
+  window.addEventListener('piconewton:themechange', updateControls);
 
   if ('IntersectionObserver' in window) {
     const obs = new IntersectionObserver(

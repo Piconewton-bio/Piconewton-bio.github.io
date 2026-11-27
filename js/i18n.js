@@ -1,6 +1,7 @@
 /**
- * Piconewton Option 2 (Visual-First Cinema) — Bilingual Engine.
- * Default: English ('en'). Priority: ?lang=fr|en -> localStorage -> 'en'.
+ * Piconewton Version 3 — Trilingual Engine (EN | FR | CH).
+ * Default: English ('en'). Priority: ?lang=fr|ch|zh|en -> localStorage -> 'en'.
+ * Brand rule: 'Piconewton' stays untranslated in English, French, and Chinese.
  */
 
 const STORAGE_KEY = 'piconewton_lang';
@@ -23,6 +24,8 @@ export const TRANSLATIONS = {
     nav_menu_open: 'Open menu',
     nav_menu_close: 'Close menu',
     lang_label: 'Language',
+    theme_to_light: 'Switch to light mode',
+    theme_to_dark: 'Switch to dark mode',
 
     hero_eyebrow: 'PHYSICS + AI TECHBIO',
     hero_title: 'From Base Pairs to Piconewtons.',
@@ -120,7 +123,7 @@ export const TRANSLATIONS = {
   },
 
   fr: {
-    meta_title: 'Piconewton — Des paires de bases aux piconewtons · Décoder par la physique et l’IA',
+    meta_title: 'Piconewton — Des paires de bases à Piconewton · Décoder par la physique et l’IA',
     meta_description:
       'Cartographier les mécanismes pathologiques de l’ADN et de la chromatine à la force tissulaire pour identifier biomarqueurs et cibles optimales.',
     skip_link: 'Aller au contenu',
@@ -133,9 +136,11 @@ export const TRANSLATIONS = {
     nav_menu_open: 'Ouvrir le menu',
     nav_menu_close: 'Fermer le menu',
     lang_label: 'Langue',
+    theme_to_light: 'Passer au thème clair',
+    theme_to_dark: 'Passer au thème sombre',
 
     hero_eyebrow: 'TECHBIO PHYSIQUE + IA',
-    hero_title: 'Des paires de bases aux piconewtons.',
+    hero_title: 'Des paires de bases à Piconewton.',
     hero_tagline: 'Décoder les maladies par la physique et l’IA.',
     hero_cta: 'Explorer',
 
@@ -229,9 +234,122 @@ export const TRANSLATIONS = {
     footer_domain: 'piconewton.bio',
     footer_copyright: '© 2026 Piconewton.',
   },
+
+  ch: {
+    meta_title: 'Piconewton — 从碱基对到 Piconewton · 以物理与 AI 解码疾病',
+    meta_description:
+      '打通从 DNA 与染色质到细胞及组织力学的致病机制，精准锁定最优生物标志物与治疗靶点',
+    skip_link: '跳至正文',
+
+    nav_genome: '基因组',
+    nav_mechanics: '细胞力学',
+    nav_tissue: '组织',
+    nav_reprogram: '靶点',
+    nav_contact: '联系我们',
+    nav_menu_open: '打开菜单',
+    nav_menu_close: '关闭菜单',
+    lang_label: '语言',
+    theme_to_light: '切换至浅色模式',
+    theme_to_dark: '切换至深色模式',
+
+    hero_eyebrow: '物理 + AI TECHBIO',
+    hero_title: '从碱基对到 Piconewton',
+    hero_tagline: '以物理与 AI 解码疾病',
+    hero_cta: '开始探索',
+
+    flow_1_title: 'DNA 语法',
+    flow_1_sub: '染色质与增强子语法',
+    flow_2_title: '力学调控网络',
+    flow_2_sub: 'YAP/TAZ · TEAD · SMAD',
+    flow_3_title: '细胞力学',
+    flow_3_sub: '黏着斑 · 肌球蛋白 · 牵引力',
+    flow_4_title: '组织力学',
+    flow_4_sub: '刚度演化与纤维化逆转',
+
+    genome_eyebrow: '染色质语法与力学调控网络',
+    genome_title: '基质刚度打开染色质，驱动细胞力学',
+    genome_lead: '较硬的微环境促使染色质开放，暴露增强子并激活下游收缩与基质调控网络',
+    genome_btn_soft: '正常 · 软基质',
+    genome_btn_stiff: '病变 · 硬基质',
+    genome_btn_edit: '编辑基序',
+    genome_status_soft: '染色质关闭',
+    genome_status_stiff: '染色质开放 · 网络激活',
+    genome_status_edit: '基序编辑 · 信号减弱',
+    genome_tier_dna: '染色质与增强子 DNA',
+    genome_tier_grn: '力学基因调控网络',
+    genome_tier_out: '细胞功能程序',
+    genome_out_myosin: '肌球蛋白',
+    genome_out_adhesion: '黏着斑',
+    genome_out_matrix: '细胞外基质',
+    genome_coop_active: '增强子协同作用',
+    genome_coop_broken: '协同作用减弱',
+    genome_caption_soft:
+      '在柔软的健康组织中，力学敏感染色质开放度较低，基础基因活性维持低水平',
+    genome_caption_stiff:
+      '较硬的微环境使染色质开放，暴露成对增强子，从而激活下游收缩与基质基因',
+    genome_caption_edit: '编辑核心基序可削弱增强子协同作用，并减弱下游收缩信号',
+
+    curtain_eyebrow: '细胞力学',
+    curtain_title: '从柔顺组织到收缩锁定',
+    curtain_lead: '左右拖动对比正常柔顺态与病变力学激活态——在单细胞尺度解析定量标志物',
+    curtain_left: '正常 · 软基质',
+    curtain_right: '病变 · 硬基质',
+    curtain_drag_hint: '左右拖动',
+    curtain_aria: '正常软基质与病变硬基质细胞状态对比滑块',
+    layer_actin: '细胞骨架',
+    layer_contraction: '收缩力',
+    layer_traction: '牵引力',
+
+    tissue_eyebrow: '组织动力学',
+    tissue_title: '同一瘢痕，两种未来',
+    tissue_lead: '观察基质硬化如何在组织中扩散——以及在最优靶点干预如何恢复组织柔顺性',
+    tissue_badge_disease: '未干预 · 病变进展',
+    tissue_badge_reversal: '靶向逆转',
+    tissue_cap_disease: '基质硬化与细胞激活向邻近健康组织持续扩散',
+    tissue_cap_reversal: '干预因果靶点可缓解组织硬化，恢复柔软组织稳态',
+    ctrl_pause: '暂停',
+    ctrl_play: '播放',
+    ctrl_replay: '重播',
+
+    lock_eyebrow: '机制导向靶向干预',
+    lock_title: '在最优靶点实施干预',
+    lock_lead: '打通上游染色质与下游细胞力学，基于清晰因果机制锁定最优靶点，释放细胞张力',
+    play_badge_live: '交互细胞模型',
+    play_state_soft: '软基质 · 正常',
+    play_state_stiff: '硬基质 · 病变',
+    play_state_reversed: '张力降低',
+    play_slider_soft: '软',
+    play_slider_stiff: '硬',
+    play_slider_aria: '组织刚度',
+    play_btn_normal: '未干预',
+    play_btn_reverse: '靶向逆转',
+
+    collapse_badge: '收缩松弛',
+    collapse_caption: '靶向通路干预后，病变肌成纤维细胞从高收缩应力状态逐步松弛',
+
+    cta_eyebrow: '多尺度生物标志物与靶点 · 聚焦纤维化',
+    cta_title: '以物理与 AI 解码疾病',
+    cta_desc: '从 DNA 到组织，揭示多尺度致病机制，精准锁定最优生物标志物与治疗靶点',
+    cta_email: '发送邮件',
+    cta_copy: '复制邮箱',
+    cta_copied: '已复制 zhongya.lin@outlook.com',
+    cta_github: 'GitHub',
+
+    footer_domain: 'piconewton.bio',
+    footer_copyright: '© 2026 Piconewton.',
+  },
 };
 
 let currentLang = 'en';
+
+export function normalizeLang(raw) {
+  if (!raw) return null;
+  const val = String(raw).trim().toLowerCase();
+  if (val === 'fr') return 'fr';
+  if (val === 'ch' || val === 'zh' || val === 'zh-cn') return 'ch';
+  if (val === 'en') return 'en';
+  return null;
+}
 
 export function getLang() {
   return currentLang;
@@ -245,12 +363,12 @@ export function t(key, lang = currentLang) {
 function detectInitialLang() {
   try {
     const params = new URLSearchParams(window.location.search);
-    const urlLang = params.get('lang');
-    if (urlLang === 'fr' || urlLang === 'en') {
+    const urlLang = normalizeLang(params.get('lang'));
+    if (urlLang) {
       return urlLang;
     }
-    const saved = window.localStorage.getItem(STORAGE_KEY);
-    if (saved === 'fr' || saved === 'en') {
+    const saved = normalizeLang(window.localStorage.getItem(STORAGE_KEY));
+    if (saved) {
       return saved;
     }
   } catch {
@@ -260,11 +378,11 @@ function detectInitialLang() {
 }
 
 export function setLang(lang, { updateUrl = true } = {}) {
-  const next = lang === 'fr' ? 'fr' : 'en';
+  const next = normalizeLang(lang) || 'en';
   currentLang = next;
   const dict = TRANSLATIONS[next];
 
-  document.documentElement.lang = next;
+  document.documentElement.lang = next === 'ch' ? 'zh-CN' : next;
   document.title = dict.meta_title;
 
   const metaDesc = document.querySelector('meta[name="description"]');
