@@ -574,9 +574,10 @@ p {
 
 .genome-topbar {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px 12px;
   padding: 14px 20px;
   background: rgba(8, 18, 34, 0.88);
   border-bottom: 1px solid rgba(127, 224, 238, 0.1);
@@ -584,6 +585,9 @@ p {
 
 .genome-topbar .media-pill {
   position: static;
+  max-width: 100%;
+  white-space: normal;
+  text-align: center;
 }
 
 .genome-brand-tag {

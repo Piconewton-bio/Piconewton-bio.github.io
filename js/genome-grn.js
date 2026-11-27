@@ -53,7 +53,7 @@ export function initGenomeGrn() {
 
   function targetValues(mode) {
     if (mode === 'soft') return { activity: 0.14, edit: 0.0 };
-    if (mode === 'edit') return { activity: 0.18, edit: 1.0 };
+    if (mode === 'edit') return { activity: 0.38, edit: 1.0 };
     return { activity: 1.0, edit: 0.0 };
   }
 
